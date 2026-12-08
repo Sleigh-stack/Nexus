@@ -1,0 +1,404 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --color-nexus-bg: #030307;
+  --color-nexus-bg-secondary: #0a0a12;
+  --color-nexus-bg-tertiary: #11111a;
+  --color-nexus-border: #1e1e2e;
+  --color-nexus-border-hover: #2a2a3e;
+  --color-nexus-fg: #fafafa;
+  --color-nexus-fg-secondary: #a1a1aa;
+  --color-nexus-fg-muted: #71717a;
+  --color-nexus-accent: #00d4aa;
+  --color-nexus-accent-dim: #00d4aa33;
+  --color-nexus-accent-glow: #00d4aa66;
+  --color-nexus-warning: #f59e0b;
+  --color-nexus-danger: #ef4444;
+  --color-nexus-purple: #a855f7;
+  --color-nexus-blue: #3b82f6;
+
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.6s ease-out;
+  --animate-slide-down: slideDown 0.4s ease-out;
+  --animate-scale-in: scaleIn 0.3s ease-out;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 2s infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes glow {
+    0% { box-shadow: 0 0 20px rgba(0, 212, 170, 0.1); }
+    100% { box-shadow: 0 0 40px rgba(0, 212, 170, 0.3); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  --shadow-glow: 0 0 30px rgba(0, 212, 170, 0.15);
+  --shadow-glow-lg: 0 0 60px rgba(0, 212, 170, 0.2);
+  --shadow-inner-glow: inset 0 0 30px rgba(0, 212, 170, 0.05);
+}
+
+/* Reset lives in the base layer so Tailwind utilities (layered) still win the cascade.
+   An unlayered `* { padding: 0 }` would override every padding/margin utility. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-nexus-bg);
+  color: var(--color-nexus-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--color-nexus-accent);
+  color: var(--color-nexus-bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-nexus-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-nexus-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-nexus-border-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-nexus-bg);
+}
+
+/* ---- Custom utilities (Tailwind v4) ---- */
+
+@utility glass {
+  background: color-mix(in srgb, var(--color-nexus-bg-secondary) 82%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-nexus-border);
+}
+
+@utility glass-hover {
+  @apply glass transition-all duration-300;
+}
+
+@utility glass-hover-on {
+  border-color: var(--color-nexus-border-hover);
+  background: color-mix(in srgb, var(--color-nexus-bg-secondary) 92%, transparent);
+}
+
+.glass-hover:hover {
+  border-color: var(--color-nexus-border-hover);
+  background: color-mix(in srgb, var(--color-nexus-bg-secondary) 92%, transparent);
+}
+
+@utility glass-strong {
+  background: color-mix(in srgb, var(--color-nexus-bg-secondary) 95%, transparent);
+  backdrop-filter: blur(30px);
+  border: 1px solid var(--color-nexus-border);
+}
+
+@utility gradient-text {
+  background: linear-gradient(135deg, var(--color-nexus-fg) 0%, var(--color-nexus-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility gradient-accent {
+  background: linear-gradient(135deg, var(--color-nexus-accent) 0%, var(--color-nexus-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility animate-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-nexus-accent focus-visible:ring-offset-2 focus-visible:ring-offset-nexus-bg disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@utility btn-primary {
+  @apply btn bg-nexus-accent text-nexus-bg hover:bg-nexus-accent/90 active:scale-[0.98] shadow-glow;
+}
+
+@utility btn-secondary {
+  @apply btn glass-hover text-nexus-fg hover:bg-nexus-bg-tertiary hover:border-nexus-border-hover;
+}
+
+@utility btn-ghost {
+  @apply btn text-nexus-fg-secondary hover:text-nexus-fg hover:bg-nexus-bg-tertiary;
+}
+
+@utility input {
+  @apply w-full px-4 py-3 rounded-xl bg-nexus-bg-secondary border border-nexus-border text-nexus-fg placeholder-nexus-fg-muted transition-all duration-200 focus:outline-none focus:border-nexus-accent focus:ring-1 focus:ring-nexus-accent;
+}
+
+@utility card {
+  @apply glass-hover rounded-2xl p-6 transition-all duration-300;
+}
+
+@utility card-strong {
+  @apply glass-strong rounded-2xl p-6 transition-all duration-300;
+}
+
+@utility panel {
+  @apply glass-strong rounded-2xl p-6;
+}
+
+/* Plain helper classes (never @apply'd) */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Light theme overrides — applied via .light on <html> */
+.light {
+  --color-nexus-bg: #f4f6fb;
+  --color-nexus-bg-secondary: #ffffff;
+  --color-nexus-bg-tertiary: #e9edf5;
+  --color-nexus-border: #e0e4ee;
+  --color-nexus-border-hover: #c6cddd;
+  --color-nexus-fg: #0d0f17;
+  --color-nexus-fg-secondary: #4a5167;
+  --color-nexus-fg-muted: #7c8399;
+  --color-nexus-accent: #009e7c;
+  --color-nexus-accent-dim: #009e7c22;
+  --color-nexus-accent-glow: #009e7c44;
+}
+
+.light ::selection {
+  background-color: var(--color-nexus-accent);
+  color: #ffffff;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: var(--color-nexus-bg-secondary);
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: var(--color-nexus-border);
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-nexus-border-hover);
+}
+
+/* ---- Code highlighting (rehype-highlight) ---- */
+
+.markdown-body {
+  overflow-wrap: break-word;
+}
+
+.markdown-body pre {
+  font-size: 12.5px;
+}
+
+.hljs {
+  color: var(--color-nexus-fg-secondary);
+  background: transparent;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type,
+.hljs-built_in,
+.hljs-title.class_ {
+  color: #00d4aa;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-attribute,
+.hljs-template-string {
+  color: #7dd3fc;
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-variable {
+  color: #f0abfc;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #52525b;
+  font-style: italic;
+}
+
+.hljs-function .hljs-title,
+.hljs-title.function_ {
+  color: #a5b4fc;
+}
+
+.hljs-params {
+  color: #fca5a5;
+}
+
+.hljs-regexp,
+.hljs-link {
+  color: #fde68a;
+}
+
+.hljs-meta {
+  color: #94a3b8;
+}
+
+.hljs-tag {
+  color: #71717a;
+}
+
+.hljs-name {
+  color: #00d4aa;
+}
+
+.light .hljs-comment,
+.light .hljs-quote {
+  color: #94a3b8;
+}
+
+.light .hljs-meta {
+  color: #64748b;
+}
+
+/* ---- Boot sequence ---- */
+
+@keyframes moteFloat {
+  0% { opacity: 0; transform: translateY(8px); }
+  18% { opacity: 0.9; }
+  60% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-26px); }
+}
+
+@keyframes nodeBoot {
+  0% { opacity: 0; transform: scale(0.3); box-shadow: none; }
+  35% { opacity: 1; transform: scale(1); box-shadow: 0 0 12px rgba(0, 212, 170, 0.9); }
+  100% { opacity: 0.5; transform: scale(1); box-shadow: 0 0 4px rgba(0, 212, 170, 0.35); }
+}
+
+/* ---- Environment depth layers ---- */
+
+.environment-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-nexus-blue) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-nexus-blue) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 32%, black 15%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 32%, black 15%, transparent 76%);
+}
+
+.environment-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -8;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 78% at 50% 44%, transparent 52%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.light .environment-vignette {
+  background: radial-gradient(ellipse 85% 78% at 50% 44%, transparent 60%, rgba(15, 23, 42, 0.07) 100%);
+}
+
+/* ---- Cursor glow ---- */
+
+.cursor-glow {
+  background: radial-gradient(
+    600px circle at center,
+    color-mix(in srgb, var(--color-nexus-accent) 5%, transparent),
+    transparent 65%
+  );
+  will-change: transform;
+}
+
+/* ---- System log scanline ---- */
+
+@keyframes logScan {
+  0% { transform: translateY(-120%); }
+  100% { transform: translateY(1600%); }
+}
+
+.log-scanline {
+  background: linear-gradient(to bottom, transparent, rgba(0, 212, 170, 0.06), transparent);
+  animation: logScan 9s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log-scanline {
+    animation: none;
+  }
+}

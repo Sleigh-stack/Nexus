@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="NEXUS — AI command center">
+  <defs>
+    <linearGradient id="nx-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04070c"/>
+      <stop offset="0.55" stop-color="#060d18"/>
+      <stop offset="1" stop-color="#04100f"/>
+    </linearGradient>
+    <linearGradient id="nx-rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="nx-core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#14b8a6" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#nx-bg)"/>
+
+  <g opacity="0.18" stroke="#1e3a4a" stroke-width="1">
+    <path d="M0 50h1200M0 100h1200M0 150h1200M0 200h1200M0 250h1200"/>
+    <path d="M100 0v300M200 0v300M300 0v300M400 0v300M500 0v300M600 0v300M700 0v300M800 0v300M900 0v300M1000 0v300M1100 0v300"/>
+  </g>
+
+  <circle cx="960" cy="150" r="170" fill="url(#nx-core)"/>
+  <g fill="none" stroke="#2dd4bf">
+    <circle cx="960" cy="150" r="74" stroke-width="1.5" opacity="0.9"/>
+    <ellipse cx="960" cy="150" rx="118" ry="46" stroke-width="1" opacity="0.45" transform="rotate(-18 960 150)"/>
+    <ellipse cx="960" cy="150" rx="118" ry="46" stroke-width="1" opacity="0.45" transform="rotate(42 960 150)"/>
+    <circle cx="960" cy="150" r="112" stroke-width="0.75" opacity="0.25" stroke-dasharray="2 6"/>
+    <circle cx="960" cy="150" r="146" stroke-width="0.75" opacity="0.18" stroke-dasharray="1 9"/>
+  </g>
+  <g fill="#5eead4">
+    <circle cx="960" cy="76" r="2.5"/>
+    <circle cx="1070" cy="196" r="2"/>
+    <circle cx="856" cy="186" r="2"/>
+  </g>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="64" y="84" fill="#2dd4bf" font-size="12" letter-spacing="7" font-weight="600">AI COMMAND CENTRE</text>
+    <text x="60" y="168" fill="#eef6f8" font-size="70" font-weight="700" letter-spacing="14">NEXUS</text>
+    <text x="66" y="204" fill="#8fa3ae" font-size="18" font-weight="300">One surface for models, projects and the machine underneath them.</text>
+    <rect x="64" y="226" width="380" height="2" fill="url(#nx-rule)"/>
+    <text x="64" y="258" fill="#5c717d" font-size="12" letter-spacing="3">REACT 19 · THREE.JS · TAILWIND V4 · STREAMING AI RELAY</text>
+  </g>
+</svg>
