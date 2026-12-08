@@ -5,7 +5,7 @@
 **A command centre for models, projects and the machine they run on — cinematic on the surface, honest underneath.**
 
 [![CI](https://github.com/Sleigh-stack/Nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/Sleigh-stack/Nexus/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-not%20selected-6b7280.svg)](#license)
+[![License](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev)
@@ -293,8 +293,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md). The two rules that matter most: `npm 
 
 ## License
 
-No license has been selected for this repository, so all rights are reserved. Open an issue if you need a
-specific license for reuse.
+[MIT](LICENSE) © 2026 Vedant.
 
 ---
 
